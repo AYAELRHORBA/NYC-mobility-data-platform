@@ -14,7 +14,7 @@
 
 - Date : 25/12/2026
 - Page officielle : https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
-- Résultat : les 7 liens fonctionnent et les formats sont ceux attendus (Parquet, CSV, PDF). Aucune divergence constatée.
+- Résultat : les 7 liens fonctionnent et les formats sont ceux attendus (Parquet, CSV, PDF). Divergence : le dictionnaire Yellow décrit un champ `request_source`, absent des fichiers de mai 2024 et mai 2025.+.
 - Incident : une coupure de connexion pendant le téléchargement de `fhvhv_tripdata_2025-05.parquet`. Le script l'a signalée et le fichier a été repris avec succès.
 
 ## Effectifs réels

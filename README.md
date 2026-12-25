@@ -44,7 +44,12 @@ Période : le même mois sur deux années (proposition : mai 2024 et mai 2025, �
 2. `python -m venv .venv`
 3. `.venv\Scripts\python -m pip install -r requirements.txt`
 4. `.venv\Scripts\python src\mobility\ingest.py` (downloads about 1.2 GB)
-
+5. `.venv\Scripts\python src\mobility\audit_schemas.py` (compare les schémas, question B1)
+6. `.venv\Scripts\python src\mobility\audit_manquants.py` (valeurs manquantes, question B2)
+7. `.venv\Scripts\python src\mobility\audit_doublons.py` (doublons, question B3)
+8. `.venv\Scripts\python src\mobility\audit_aberrations.py` (courses aberrantes, question B4)
+9. `.venv\Scripts\python src\mobility\audit_zones.py` (zones inconnues, question B5)
+10. `.venv\Scripts\python src\mobility\audit_dates.py` (dates et heures, question B6)
 ## Organisation
 
 | Dossier | Contenu |
