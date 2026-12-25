@@ -1,0 +1,143 @@
+{
+  "Yellow": {
+    "annees": {
+      "2024": {
+        "total": 1861506,
+        "rejets": 21690,
+        "regles": {
+          "R01": 21644,
+          "R02": 15,
+          "R03": 22,
+          "R04": 9,
+          "R05": 546,
+          "R06": 24643,
+          "R07": 564,
+          "R08": 2945,
+          "R09": 5487,
+          "R10": 201936
+        },
+        "gardees": 1839816,
+        "motifs": {
+          "R01": 21644,
+          "R02": 15,
+          "R03": 22,
+          "R04": 9
+        },
+        "zones": {
+          "haute": 1820776,
+          "moyenne": 7632,
+          "basse": 11408
+        },
+        "non_fiables": {
+          "duree_fiable": 1107,
+          "distance_fiable": 23206,
+          "montant_fiable": 2945
+        }
+      },
+      "2025": {
+        "total": 2296235,
+        "rejets": 34910,
+        "regles": {
+          "R01": 34833,
+          "R02": 12,
+          "R03": 52,
+          "R04": 13,
+          "R05": 32074,
+          "R06": 70674,
+          "R07": 550,
+          "R08": 21301,
+          "R09": 106988,
+          "R10": 598919
+        },
+        "gardees": 2261325,
+        "motifs": {
+          "R01": 34833,
+          "R02": 12,
+          "R03": 52,
+          "R04": 13
+        },
+        "zones": {
+          "haute": 2244377,
+          "basse": 7015,
+          "moyenne": 9933
+        },
+        "non_fiables": {
+          "duree_fiable": 32619,
+          "distance_fiable": 68758,
+          "montant_fiable": 21301
+        }
+      }
+    },
+    "controles": {
+      "R02": 0,
+      "R03": 0,
+      "R04": 0,
+      "R05": 0,
+      "R06": 0,
+      "R07": 0,
+      "R08": 0,
+      "R01": 0
+    }
+  },
+  "HVFHV": {
+    "annees": {
+      "2024": {
+        "total": 4140235,
+        "rejets": 0,
+        "regles": {
+          "R02": 0,
+          "R03": 0,
+          "R04": 0,
+          "R05": 0,
+          "R06": 457,
+          "R07": 2,
+          "R08": 46
+        },
+        "gardees": 4140235,
+        "motifs": {},
+        "zones": {
+          "haute": 3965902,
+          "moyenne": 174333
+        },
+        "non_fiables": {
+          "duree_fiable": 2,
+          "distance_fiable": 459,
+          "montant_fiable": 46
+        }
+      },
+      "2025": {
+        "total": 4217395,
+        "rejets": 0,
+        "regles": {
+          "R02": 0,
+          "R03": 0,
+          "R04": 0,
+          "R05": 1,
+          "R06": 552,
+          "R07": 0,
+          "R08": 67
+        },
+        "gardees": 4217395,
+        "motifs": {},
+        "zones": {
+          "haute": 4022352,
+          "moyenne": 195043
+        },
+        "non_fiables": {
+          "duree_fiable": 1,
+          "distance_fiable": 552,
+          "montant_fiable": 67
+        }
+      }
+    },
+    "controles": {
+      "R02": 0,
+      "R03": 0,
+      "R04": 0,
+      "R05": 0,
+      "R06": 0,
+      "R07": 0,
+      "R08": 0
+    }
+  }
+}

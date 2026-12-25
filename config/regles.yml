@@ -1,0 +1,85 @@
+# Règles de nettoyage (questions C4 et C6).
+#
+# action : rejeter  = la ligne va dans les rejets, avec son motif
+#          signaler = la ligne est gardée, mais une information est marquée non fiable
+#          garder   = rien ne change, on compte seulement
+#
+# Mots utilisables dans "condition", les mêmes pour Yellow et HVFHV :
+#   duree (secondes), distance (miles), tarif (tarif de base),
+#   montant (total_amount pour Yellow, base_passenger_fare pour HVFHV),
+#   dans_mois (vrai ou faux), paire_negative (vrai ou faux), flex_fare (vrai ou faux)
+
+regles:
+  - id: R01
+    probleme: P6. Course en double, avec un montant positif et un montant négatif
+    action: rejeter
+    sources: [Yellow]
+    condition: paire_negative
+    justification: Même entreprise, mêmes heures, zones et distance. On garde la ligne positive, pour compter le trajet une seule fois.
+
+  - id: R02
+    probleme: P11. Départ hors du mois du fichier
+    action: rejeter
+    sources: [Yellow, HVFHV]
+    condition: NOT dans_mois
+    justification: La date est fausse, la course ne peut pas être placée dans le temps.
+
+  - id: R03
+    probleme: P11. Durée négative
+    action: rejeter
+    sources: [Yellow, HVFHV]
+    condition: duree < 0
+    justification: L'arrivée ne peut pas être avant le départ.
+
+  - id: R04
+    probleme: P11. Durée de plus de 24 h
+    action: rejeter
+    sources: [Yellow, HVFHV]
+    condition: duree > 86400
+    justification: Impossible pour une course en ville, et très rare.
+
+  - id: R05
+    probleme: P8. Durée nulle
+    action: signaler
+    champs: [duree_fiable]
+    sources: [Yellow, HVFHV]
+    condition: duree = 0
+    justification: Toutes les courses Helix sont dans ce cas. Les rejeter effacerait une entreprise entière.
+
+  - id: R06
+    probleme: P9. Distance nulle
+    action: signaler
+    champs: [distance_fiable]
+    sources: [Yellow, HVFHV]
+    condition: distance <= 0
+    justification: La course compte pour la demande, mais pas pour étudier les distances.
+
+  - id: R07
+    probleme: P10. Vitesse moyenne supérieure à 100 mph
+    action: signaler
+    champs: [distance_fiable, duree_fiable]
+    sources: [Yellow, HVFHV]
+    condition: duree > 0 AND distance / (duree / 3600.0) > 100
+    justification: 99,9 % des courses roulent à moins de 47 mph. On ne sait pas si c'est la distance ou la durée qui est fausse.
+
+  - id: R08
+    probleme: P6. Montant négatif sans ligne positive correspondante
+    action: signaler
+    champs: [montant_fiable]
+    sources: [Yellow, HVFHV]
+    condition: montant < 0 AND NOT paire_negative
+    justification: Le trajet peut être vrai, mais son prix ne peut pas servir à une moyenne.
+
+  - id: R09
+    probleme: P7. Tarif négatif avec un total positif ou nul
+    action: garder
+    sources: [Yellow]
+    condition: tarif < 0 AND montant >= 0
+    justification: Presque toujours des courses Flex Fare. Le total payé est utilisable, il ne faut pas utiliser fare_amount.
+
+  - id: R10
+    probleme: P4. Cinq colonnes vides pour les courses Flex Fare
+    action: garder
+    sources: [Yellow]
+    condition: flex_fare
+    justification: Mettre 0 voudrait dire « pas de frais », alors que la valeur est inconnue.
