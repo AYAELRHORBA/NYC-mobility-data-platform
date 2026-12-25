@@ -1,0 +1,23 @@
+# Données : jamais dans Git (exigence du sujet)
+data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Secrets et fichiers locaux
+.env
+.DS_Store
+.vscode/
+.idea/

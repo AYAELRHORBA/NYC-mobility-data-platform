@@ -1,2 +1,65 @@
-# NYC-mobility-data-platform
-Reproducible data pipeline integrating NYC Yellow Taxi and HVFHV trips: data quality audit, cleaning, semantic harmonization and analytics (Python, DuckDB, dbt)
+# NYC Mobility Data Platform
+
+Pipeline qui réunit les courses **Yellow Taxi** et **HVFHV** de New York dans une seule base propre, mesure la qualité des données et répond à six questions de mobilité.
+
+Projet du module *Data Spaces, Data Integration & Semantic Interoperability*, Master Intelligence Artificielle et Sciences de Données, FSTT, 2026-2027.
+
+## Statut
+
+En cours. Les étapes ci-dessous sont cochées quand le code est exécuté et relu.
+
+- [ ] Téléchargement des données
+- [ ] Audit des données complètes
+- [ ] Échantillon reproductible
+- [ ] Nettoyage de Yellow et de HVFHV
+- [ ] Harmonisation dans une table commune
+- [ ] Modèle final en étoile et six requêtes
+- [ ] Détection d'anomalies et évaluation
+- [ ] Deux exécutions identiques sur une machine neuve
+
+## Parcours des données
+
+Téléchargement → audit → échantillon → nettoyage → table commune → modèle final → analyses et IA
+
+## Équipe
+
+| Rôle | Nom | Partie |
+| --- | --- | --- |
+| Membre 1 | À compléter | Dépôt, téléchargement, audit, échantillon, nettoyage, qualité |
+| Membre 2 | À compléter | Mapping, harmonisation, modèle final, analyses |
+| Membre 3 | À compléter | Architecture, IA, lignage, tests, vie privée |
+
+## Sources
+
+| Source | Lien |
+| --- | --- |
+| Courses Yellow et HVFHV, table des zones, dictionnaires | [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) |
+
+Période : le même mois sur deux années (proposition : mai 2024 et mai 2025, à confirmer). La liste exacte des fichiers et leur date de téléchargement seront ajoutées avec le script.
+
+## Installation et exécution
+
+À compléter : chaque membre ajoute ici la commande de son étape, dans l'ordre d'exécution.
+
+## Organisation
+
+| Dossier | Contenu |
+| --- | --- |
+| `config/` | Sources, règles de nettoyage, échantillon, mapping |
+| `contracts/` | Colonnes attendues dans chaque fichier |
+| `src/mobility/` | Scripts Python |
+| `sql/` | Requêtes d'audit et six questions |
+| `dbt/` | Tables Silver et Gold |
+| `annotations/` | Cas annotés pour l'IA |
+| `notebooks/` | Analyses, nettoyées avant envoi |
+| `app/` | Dashboard, en option |
+| `tests/` | Tests |
+| `docs/` | Décisions, journal, usage de l'IA |
+| `data/` | Données locales, ignorées par Git |
+
+## Règles d'équipe
+
+1. Aucun fichier de données dans Git.
+2. Chacun travaille sur sa branche, puis ouvre une pull request relue par un autre membre.
+3. Chaque chiffre du rapport vient d'un script du dépôt.
+4. Chaque usage d'IA générative est noté dans `docs/usage_ia.md`.
