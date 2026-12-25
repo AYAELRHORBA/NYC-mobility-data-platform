@@ -1,0 +1,9 @@
+# Échantillon stratifié et reproductible.
+# Même taux en 2024 et en 2025, pour ne pas fausser la comparaison des années.
+# Pour travailler sur les données complètes : mettre 100 et 100.
+
+graine: 42        # ne pas changer : elle fixe les courses choisies
+taux:             # pourcentage de courses gardées
+  Yellow: 50
+  HVFHV: 20
+plafond: 15000000 # plafond indicatif donné par le sujet

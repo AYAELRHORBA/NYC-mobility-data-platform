@@ -1,0 +1,54 @@
+[
+  {
+    "source": "Yellow",
+    "annee": 2024,
+    "taux": 50,
+    "graine": 42,
+    "lignes_completes": 3723833,
+    "lignes_gardees": 1861506,
+    "jours": 31,
+    "taux_jour_min": 49.69,
+    "taux_jour_max": 50.44,
+    "doublons": 21644,
+    "empreinte": "17174142488493899115963763"
+  },
+  {
+    "source": "Yellow",
+    "annee": 2025,
+    "taux": 50,
+    "graine": 42,
+    "lignes_completes": 4591845,
+    "lignes_gardees": 2296235,
+    "jours": 31,
+    "taux_jour_min": 49.75,
+    "taux_jour_max": 50.32,
+    "doublons": 34833,
+    "empreinte": "21182182092109195391993002"
+  },
+  {
+    "source": "HVFHV",
+    "annee": 2024,
+    "taux": 20,
+    "graine": 42,
+    "lignes_completes": 20704538,
+    "lignes_gardees": 4140235,
+    "jours": 31,
+    "taux_jour_min": 19.91,
+    "taux_jour_max": 20.08,
+    "doublons": 4,
+    "empreinte": "38176230073218480805351213"
+  },
+  {
+    "source": "HVFHV",
+    "annee": 2025,
+    "taux": 20,
+    "graine": 42,
+    "lignes_completes": 21091193,
+    "lignes_gardees": 4217395,
+    "jours": 31,
+    "taux_jour_min": 19.86,
+    "taux_jour_max": 20.11,
+    "doublons": 1,
+    "empreinte": "38895322131033720952609142"
+  }
+]
