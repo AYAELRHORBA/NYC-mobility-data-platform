@@ -50,6 +50,7 @@ Période : le même mois sur deux années (proposition : mai 2024 et mai 2025, �
 8. `.venv\Scripts\python src\mobility\audit_aberrations.py` (courses aberrantes, question B4)
 9. `.venv\Scripts\python src\mobility\audit_zones.py` (zones inconnues, question B5)
 10. `.venv\Scripts\python src\mobility\audit_dates.py` (dates et heures, question B6)
+11. `.venv\Scripts\python src\mobility\echantillon.py` (échantillon stratifié)
 ## Organisation
 
 | Dossier | Contenu |
