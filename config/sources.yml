@@ -1,0 +1,47 @@
+# Liste exacte des fichiers sources du projet.
+# Page officielle : https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+# Liens relevés sur cette page le 25/12/2026.
+#
+# colonnes_cles : si une de ces colonnes disparaît, le script s'arrête,
+# car le format de la source a changé.
+
+fichiers:
+  - nom: yellow_tripdata_2024-05.parquet
+    dossier: data/bronze/yellow
+    format: parquet
+    url: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-05.parquet
+    colonnes_cles: [tpep_pickup_datetime, tpep_dropoff_datetime, PULocationID, DOLocationID, trip_distance, total_amount]
+
+  - nom: yellow_tripdata_2025-05.parquet
+    dossier: data/bronze/yellow
+    format: parquet
+    url: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-05.parquet
+    colonnes_cles: [tpep_pickup_datetime, tpep_dropoff_datetime, PULocationID, DOLocationID, trip_distance, total_amount]
+
+  - nom: fhvhv_tripdata_2024-05.parquet
+    dossier: data/bronze/hvfhv
+    format: parquet
+    url: https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-05.parquet
+    colonnes_cles: [hvfhs_license_num, pickup_datetime, dropoff_datetime, PULocationID, DOLocationID, trip_miles, base_passenger_fare]
+
+  - nom: fhvhv_tripdata_2025-05.parquet
+    dossier: data/bronze/hvfhv
+    format: parquet
+    url: https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2025-05.parquet
+    colonnes_cles: [hvfhs_license_num, pickup_datetime, dropoff_datetime, PULocationID, DOLocationID, trip_miles, base_passenger_fare]
+
+  - nom: taxi_zone_lookup.csv
+    dossier: data/bronze/zones
+    format: csv
+    url: https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
+    colonnes_cles: [LocationID, Borough, Zone]
+
+  - nom: data_dictionary_trip_records_yellow.pdf
+    dossier: data/bronze/dictionnaires
+    format: pdf
+    url: https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf
+
+  - nom: data_dictionary_trip_records_hvfhs.pdf
+    dossier: data/bronze/dictionnaires
+    format: pdf
+    url: https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_hvfhs.pdf
