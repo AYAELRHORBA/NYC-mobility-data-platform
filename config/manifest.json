@@ -1,0 +1,443 @@
+{
+  "fichiers": [
+    {
+      "nom": "yellow_tripdata_2024-05.parquet",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-05.parquet",
+      "format": "parquet",
+      "lignes": 3723833,
+      "colonnes": [
+        {
+          "nom": "VendorID",
+          "type": "INTEGER"
+        },
+        {
+          "nom": "tpep_pickup_datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "nom": "tpep_dropoff_datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "nom": "passenger_count",
+          "type": "BIGINT"
+        },
+        {
+          "nom": "trip_distance",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "RatecodeID",
+          "type": "BIGINT"
+        },
+        {
+          "nom": "store_and_fwd_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "PULocationID",
+          "type": "INTEGER"
+        },
+        {
+          "nom": "DOLocationID",
+          "type": "INTEGER"
+        },
+        {
+          "nom": "payment_type",
+          "type": "BIGINT"
+        },
+        {
+          "nom": "fare_amount",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "extra",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "mta_tax",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "tip_amount",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "tolls_amount",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "improvement_surcharge",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "total_amount",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "congestion_surcharge",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "Airport_fee",
+          "type": "DOUBLE"
+        }
+      ],
+      "taille_octets": 62553128,
+      "sha256": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+      "telecharge_le": "2026-12-25 16:55 UTC"
+    },
+    {
+      "nom": "yellow_tripdata_2025-05.parquet",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-05.parquet",
+      "format": "parquet",
+      "lignes": 4591845,
+      "colonnes": [
+        {
+          "nom": "VendorID",
+          "type": "INTEGER"
+        },
+        {
+          "nom": "tpep_pickup_datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "nom": "tpep_dropoff_datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "nom": "passenger_count",
+          "type": "BIGINT"
+        },
+        {
+          "nom": "trip_distance",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "RatecodeID",
+          "type": "BIGINT"
+        },
+        {
+          "nom": "store_and_fwd_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "PULocationID",
+          "type": "INTEGER"
+        },
+        {
+          "nom": "DOLocationID",
+          "type": "INTEGER"
+        },
+        {
+          "nom": "payment_type",
+          "type": "BIGINT"
+        },
+        {
+          "nom": "fare_amount",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "extra",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "mta_tax",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "tip_amount",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "tolls_amount",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "improvement_surcharge",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "total_amount",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "congestion_surcharge",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "Airport_fee",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "cbd_congestion_fee",
+          "type": "DOUBLE"
+        }
+      ],
+      "taille_octets": 77837865,
+      "sha256": "7ef46bcd0fceee7f8c0bb38a532be05bceefabb512d4bb0b32a7727dd862b15c",
+      "telecharge_le": "2026-12-25 16:55 UTC"
+    },
+    {
+      "nom": "fhvhv_tripdata_2024-05.parquet",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-05.parquet",
+      "format": "parquet",
+      "lignes": 20704538,
+      "colonnes": [
+        {
+          "nom": "hvfhs_license_num",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "dispatching_base_num",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "originating_base_num",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "request_datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "nom": "on_scene_datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "nom": "pickup_datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "nom": "dropoff_datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "nom": "PULocationID",
+          "type": "INTEGER"
+        },
+        {
+          "nom": "DOLocationID",
+          "type": "INTEGER"
+        },
+        {
+          "nom": "trip_miles",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "trip_time",
+          "type": "BIGINT"
+        },
+        {
+          "nom": "base_passenger_fare",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "tolls",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "bcf",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "sales_tax",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "congestion_surcharge",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "airport_fee",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "tips",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "driver_pay",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "shared_request_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "shared_match_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "access_a_ride_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "wav_request_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "wav_match_flag",
+          "type": "VARCHAR"
+        }
+      ],
+      "taille_octets": 498575918,
+      "sha256": "152db11cbc95a796fea0b9cb26184b3c4cfad181fa9d7488d4c61f06c521b4b5",
+      "telecharge_le": "2026-12-25 16:59 UTC"
+    },
+    {
+      "nom": "fhvhv_tripdata_2025-05.parquet",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2025-05.parquet",
+      "format": "parquet",
+      "lignes": 21091193,
+      "colonnes": [
+        {
+          "nom": "hvfhs_license_num",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "dispatching_base_num",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "originating_base_num",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "request_datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "nom": "on_scene_datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "nom": "pickup_datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "nom": "dropoff_datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "nom": "PULocationID",
+          "type": "INTEGER"
+        },
+        {
+          "nom": "DOLocationID",
+          "type": "INTEGER"
+        },
+        {
+          "nom": "trip_miles",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "trip_time",
+          "type": "BIGINT"
+        },
+        {
+          "nom": "base_passenger_fare",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "tolls",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "bcf",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "sales_tax",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "congestion_surcharge",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "airport_fee",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "tips",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "driver_pay",
+          "type": "DOUBLE"
+        },
+        {
+          "nom": "shared_request_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "shared_match_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "access_a_ride_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "wav_request_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "wav_match_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "cbd_congestion_fee",
+          "type": "DOUBLE"
+        }
+      ],
+      "taille_octets": 517386544,
+      "sha256": "424be0dcc1248fd83dbf235805f2d475e19196ad64dc2e1d2e9c7b771851585a",
+      "telecharge_le": "2026-12-25 17:07 UTC"
+    },
+    {
+      "nom": "taxi_zone_lookup.csv",
+      "url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv",
+      "format": "csv",
+      "lignes": 265,
+      "colonnes": [
+        {
+          "nom": "LocationID",
+          "type": "BIGINT"
+        },
+        {
+          "nom": "Borough",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "Zone",
+          "type": "VARCHAR"
+        },
+        {
+          "nom": "service_zone",
+          "type": "VARCHAR"
+        }
+      ],
+      "taille_octets": 12331,
+      "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+      "telecharge_le": "2026-12-25 16:59 UTC"
+    },
+    {
+      "nom": "data_dictionary_trip_records_yellow.pdf",
+      "url": "https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf",
+      "format": "pdf",
+      "taille_octets": 264000,
+      "sha256": "b63d8cd2693c25b522f0da9b3544b47dd462ef8d5daf1ab96b95e1518ff37c62",
+      "telecharge_le": "2026-12-25 16:59 UTC"
+    },
+    {
+      "nom": "data_dictionary_trip_records_hvfhs.pdf",
+      "url": "https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_hvfhs.pdf",
+      "format": "pdf",
+      "taille_octets": 117347,
+      "sha256": "5458c35b4cb989c69f1211fa9bfe7462d6ba157569de4aa0480e764b2037c41a",
+      "telecharge_le": "2026-12-25 16:59 UTC"
+    }
+  ]
+}

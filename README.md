@@ -40,6 +40,10 @@ Période : le même mois sur deux années (proposition : mai 2024 et mai 2025, �
 ## Installation et exécution
 
 À compléter : chaque membre ajoute ici la commande de son étape, dans l'ordre d'exécution.
+1. Install Python 3.10 ou sup
+2. `python -m venv .venv`
+3. `.venv\Scripts\python -m pip install -r requirements.txt`
+4. `.venv\Scripts\python src\mobility\ingest.py` (downloads about 1.2 GB)
 
 ## Organisation
 
