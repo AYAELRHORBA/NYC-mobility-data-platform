@@ -8,8 +8,10 @@ Suivre le README, puis relever cette empreinte après chacune des deux exécutio
 
 | Exécution | Date | Durée | Lignes | Empreinte |
 | --- | --- | --- | --- | --- |
-| 1 | à mesurer | à mesurer | à mesurer | à mesurer |
-| 2 | à mesurer | à mesurer | à mesurer | à mesurer |
+| 1 | 27/12/2026 | 59,4 s | 12458771 | 114919097384212802232468295 |
+| 2 | 27/12/2026 | 54,3 s | 12458771 | 114919097384212802232468295 |
+
+Résultat identique pour les deux exécutions de `dbt build`. Ce test couvre l'étape dbt ; l'exécution complète depuis `ingest.py` reste à faire.
 
 ## E2. Prévu et réalisé
 
