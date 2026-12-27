@@ -1,0 +1,8 @@
+# Aucun secret ici : base DuckDB locale, ignorée par Git.
+nyc_mobility:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/nyc.duckdb
+      threads: 1
