@@ -1,0 +1,244 @@
+# C2 et C3 : mapping des colonnes et définitions communes.
+# comparabilite : comparable | partielle | une seule source. null = absent de la source.
+# Ce fichier et dbt/models/silver doivent rester cohérents (tests/test_mapping.py).
+
+champs:
+- nom: course_id
+  type: texte
+  unite: '-'
+  definition: Identifiant technique de la course
+  yellow: md5(source_fichier|source_ligne)
+  hvfhv: md5(source_fichier|source_ligne)
+  comparabilite: comparable
+- nom: source
+  type: texte
+  unite: '-'
+  definition: Famille de service
+  yellow: '''Yellow'''
+  hvfhv: '''HVFHV'''
+  comparabilite: comparable
+- nom: operateur_code
+  type: texte
+  unite: '-'
+  definition: Code du fournisseur ou de la plateforme
+  yellow: VendorID
+  hvfhv: hvfhs_license_num
+  comparabilite: partielle
+  note: 'Yellow : fournisseur technique du compteur. HVFHV : plateforme de réservation.'
+- nom: operateur
+  type: texte
+  unite: '-'
+  definition: Nom lié au code
+  yellow: VendorID (libellé)
+  hvfhv: hvfhs_license_num (libellé)
+  comparabilite: partielle
+  note: Même réserve que operateur_code.
+- nom: annee
+  type: entier
+  unite: année
+  definition: Année du fichier source
+  yellow: annee
+  hvfhv: annee
+  comparabilite: comparable
+- nom: depart_at
+  type: horodatage
+  unite: heure locale supposée
+  definition: Début de la course
+  yellow: tpep_pickup_datetime
+  hvfhv: pickup_datetime
+  comparabilite: comparable
+  note: Aucun fuseau déclaré ; l'audit B6 ne montre pas de décalage.
+- nom: arrivee_at
+  type: horodatage
+  unite: heure locale supposée
+  definition: Fin de la course
+  yellow: tpep_dropoff_datetime
+  hvfhv: dropoff_datetime
+  comparabilite: comparable
+- nom: duree_s
+  type: entier
+  unite: seconde
+  definition: Arrivée moins départ
+  yellow: calculée
+  hvfhv: calculée
+  comparabilite: comparable
+  note: trip_time (HVFHV) n'est pas utilisé, pour calculer pareil des deux côtés.
+- nom: zone_depart_id
+  type: entier
+  unite: '-'
+  definition: Zone TLC de départ
+  yellow: PULocationID
+  hvfhv: PULocationID
+  comparabilite: comparable
+- nom: zone_arrivee_id
+  type: entier
+  unite: '-'
+  definition: Zone TLC d'arrivée
+  yellow: DOLocationID
+  hvfhv: DOLocationID
+  comparabilite: comparable
+- nom: distance_miles
+  type: décimal
+  unite: mile
+  definition: Distance de la course
+  yellow: trip_distance
+  hvfhv: trip_miles
+  comparabilite: partielle
+  note: Mesures produites par des systèmes différents.
+- nom: tarif_base
+  type: décimal
+  unite: USD
+  definition: Tarif avant frais, taxes et pourboire
+  yellow: fare_amount
+  hvfhv: base_passenger_fare
+  comparabilite: partielle
+  note: Calcul tarifaire différent. Ne pas utiliser seul pour comparer les prix.
+- nom: montant_hors_pourboire
+  type: décimal
+  unite: USD
+  definition: Montant payé par le client, sans pourboire
+  yellow: total_amount - tip_amount
+  hvfhv: base_passenger_fare + tolls + bcf + sales_tax + congestion_surcharge + airport_fee + cbd_congestion_fee
+  comparabilite: partielle
+  note: Reconstruit pour HVFHV. Composition différente.
+- nom: pourboire
+  type: décimal
+  unite: USD
+  definition: Pourboire enregistré
+  yellow: tip_amount
+  hvfhv: tips
+  comparabilite: partielle
+  note: Yellow n'enregistre pas les pourboires en espèces.
+- nom: peages
+  type: décimal
+  unite: USD
+  definition: Péages
+  yellow: tolls_amount
+  hvfhv: tolls
+  comparabilite: comparable
+- nom: surcharge_congestion
+  type: décimal
+  unite: USD
+  definition: Surcharge de congestion
+  yellow: congestion_surcharge
+  hvfhv: congestion_surcharge
+  comparabilite: partielle
+  note: Montants par course différents selon le service ; NULL pour Flex Fare.
+- nom: frais_aeroport
+  type: décimal
+  unite: USD
+  definition: Frais d'aéroport
+  yellow: Airport_fee
+  hvfhv: airport_fee
+  comparabilite: partielle
+  note: Règles d'application différentes.
+- nom: peage_cbd
+  type: décimal
+  unite: USD
+  definition: Péage de la zone centrale
+  yellow: cbd_congestion_fee
+  hvfhv: cbd_congestion_fee
+  comparabilite: comparable
+  note: 'Colonne absente en 2024 : NULL.'
+- nom: mode_paiement
+  type: texte
+  unite: '-'
+  definition: Mode de paiement
+  yellow: payment_type (libellé)
+  hvfhv: null
+  comparabilite: une seule source
+  note: Absent de HVFHV.
+- nom: nb_passagers
+  type: entier
+  unite: personne
+  definition: Nombre de passagers
+  yellow: passenger_count
+  hvfhv: null
+  comparabilite: une seule source
+  note: Absent de HVFHV.
+- nom: revenu_chauffeur
+  type: décimal
+  unite: USD
+  definition: Revenu du chauffeur
+  yellow: null
+  hvfhv: driver_pay
+  comparabilite: une seule source
+  note: Absent de Yellow.
+- nom: duree_fiable
+  type: booléen
+  unite: '-'
+  definition: Faux si une règle de nettoyage signale la durée
+  yellow: duree_fiable
+  hvfhv: duree_fiable
+  comparabilite: comparable
+  note: config/regles.yml
+- nom: distance_fiable
+  type: booléen
+  unite: '-'
+  definition: Faux si une règle signale la distance
+  yellow: distance_fiable
+  hvfhv: distance_fiable
+  comparabilite: comparable
+  note: config/regles.yml
+- nom: montant_fiable
+  type: booléen
+  unite: '-'
+  definition: Faux si une règle signale le montant
+  yellow: montant_fiable
+  hvfhv: montant_fiable
+  comparabilite: comparable
+  note: config/regles.yml
+- nom: confiance_depart
+  type: texte
+  unite: '-'
+  definition: Confiance dans la zone de départ
+  yellow: confiance_depart
+  hvfhv: confiance_depart
+  comparabilite: comparable
+  note: haute, moyenne (265), basse (264)
+- nom: confiance_arrivee
+  type: texte
+  unite: '-'
+  definition: Confiance dans la zone d'arrivée
+  yellow: confiance_arrivee
+  hvfhv: confiance_arrivee
+  comparabilite: comparable
+  note: haute, moyenne (265), basse (264)
+- nom: poids
+  type: décimal
+  unite: course
+  definition: Nombre de courses représentées par la ligne
+  yellow: poids
+  hvfhv: poids
+  comparabilite: comparable
+  note: Compter avec sum(poids), jamais count(*).
+- nom: source_fichier
+  type: texte
+  unite: '-'
+  definition: Fichier brut d'origine
+  yellow: source_fichier
+  hvfhv: source_fichier
+  comparabilite: comparable
+  note: Lignage (D5).
+- nom: source_ligne
+  type: entier
+  unite: '-'
+  definition: Numéro de ligne dans le fichier brut
+  yellow: source_ligne
+  hvfhv: source_ligne
+  comparabilite: comparable
+  note: Lignage (D5).
+
+# C5 : variables calculées dans dbt/models/gold/fact_courses.sql
+calculs:
+- nom: duree_min
+  formule: duree_s / 60, seulement si duree_fiable
+- nom: vitesse_mph
+  formule: distance_miles / (duree_s / 3600), seulement si durée et distance fiables
+- nom: tranche_horaire
+  formule: "selon l'heure de départ : 0-5, 6-9, 10-15, 16-19, 20-23"
+  note: Choix à valider par le groupe.
+- nom: arrondissement_depart
+  formule: Borough de taxi_zone_lookup.csv pour zone_depart_id
+- nom: arrondissement_arrivee
+  formule: Borough de taxi_zone_lookup.csv pour zone_arrivee_id

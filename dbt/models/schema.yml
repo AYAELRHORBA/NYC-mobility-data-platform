@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: courses
+    description: Table commune Yellow et HVFHV (une ligne par course).
+    columns:
+      - name: source
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Yellow", "HVFHV"]
+  - name: dim_zone
+    columns:
+      - name: zone_id
+        data_tests: [unique, not_null]
+  - name: dim_operateur
+    columns:
+      - name: operateur_id
+        data_tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_id
+        data_tests: [unique, not_null]
+  - name: fact_courses
+    columns:
+      - name: course_id
+        data_tests: [unique, not_null]
+      - name: date_id
+        data_tests:
+          - relationships:
+              arguments: {to: "ref('dim_date')", field: date_id}
+      - name: operateur_id
+        data_tests:
+          - relationships:
+              arguments: {to: "ref('dim_operateur')", field: operateur_id}
+      - name: zone_depart_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_zone')", field: zone_id}
+      - name: zone_arrivee_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_zone')", field: zone_id}
+      - name: poids
+        data_tests: [not_null]

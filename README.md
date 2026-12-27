@@ -52,6 +52,9 @@ Période : le même mois sur deux années (proposition : mai 2024 et mai 2025, �
 10. `.venv\Scripts\python src\mobility\audit_dates.py` (dates et heures, question B6)
 11. `.venv\Scripts\python src\mobility\echantillon.py` (échantillon stratifié)
 12. `.venv\Scripts\python src\mobility\nettoyage.py` (nettoyage, questions C4 et C6)
+13. `.venv\Scripts\dbt build --project-dir dbt --profiles-dir dbt` (table commune, modèle en étoile et tests)
+14. `.venv\Scripts\python -m pytest tests` (mapping et effectifs)
+15. `.venv\Scripts\python src\mobility\questions.py` (six questions, résultats dans docs/E5_resultats.md)
 ## Organisation
 
 | Dossier | Contenu |

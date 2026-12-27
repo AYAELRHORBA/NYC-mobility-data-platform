@@ -1,0 +1,23 @@
+name: nyc_mobility
+version: "1.0.0"
+profile: nyc_mobility
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+vars:
+  silver_dir: data/silver
+  zones_csv: data/bronze/zones/taxi_zone_lookup.csv
+
+models:
+  nyc_mobility:
+    silver:
+      +schema: silver
+      +materialized: view
+    gold:
+      +schema: gold
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false
