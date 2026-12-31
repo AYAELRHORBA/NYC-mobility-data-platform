@@ -8,12 +8,12 @@ Projet du module *Data Spaces, Data Integration & Semantic Interoperability*, Ma
 
 En cours. Les étapes ci-dessous sont cochées quand le code est exécuté et relu.
 
-- [ ] Téléchargement des données
-- [ ] Audit des données complètes
-- [ ] Échantillon reproductible
-- [ ] Nettoyage de Yellow et de HVFHV
-- [ ] Harmonisation dans une table commune
-- [ ] Modèle final en étoile et six requêtes
+- [x] Téléchargement des données
+- [x] Audit des données complètes
+- [x] Échantillon reproductible
+- [x] Nettoyage de Yellow et de HVFHV
+- [x] Harmonisation dans une table commune
+- [x] Modèle final en étoile et six requêtes
 - [ ] Détection d'anomalies et évaluation
 - [ ] Deux exécutions identiques sur une machine neuve
 
@@ -35,12 +35,17 @@ Téléchargement → audit → échantillon → nettoyage → table commune → 
 | --- | --- |
 | Courses Yellow et HVFHV, table des zones, dictionnaires | [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) |
 
-Période : le même mois sur deux années (proposition : mai 2024 et mai 2025, à confirmer). La liste exacte des fichiers et leur date de téléchargement seront ajoutées avec le script.
+Période : mai 2024 et mai 2025. Liste des fichiers : `config/sources.yml`. Versions et dates de téléchargement : `config/manifest.json`.
 
 ## Installation et exécution
+Prérequis : Windows et Python 3.11.9. Lancer les commandes depuis la racine du projet, dans l'ordre (terminal CMD).
 
 À compléter : chaque membre ajoute ici la commande de son étape, dans l'ordre d'exécution.
-1. Install Python 3.10 ou sup
+1. python --version
+   py -3.11 -m venv .venv
+   .venv\Scripts\activate
+    python -m pip install -r requirements.txt
+
 2. `python -m venv .venv`
 3. `.venv\Scripts\python -m pip install -r requirements.txt`
 4. `.venv\Scripts\python src\mobility\ingest.py` (downloads about 1.2 GB)
@@ -55,6 +60,7 @@ Période : le même mois sur deux années (proposition : mai 2024 et mai 2025, �
 13. `.venv\Scripts\dbt build --project-dir dbt --profiles-dir dbt` (table commune, modèle en étoile et tests)
 14. `.venv\Scripts\python -m pytest tests` (mapping et effectifs)
 15. `.venv\Scripts\python src\mobility\questions.py` (six questions, résultats dans docs/E5_resultats.md)
+16. `python src\mobility\qualite.py` | Qualité avant et après (E4) |
 ## Organisation
 
 | Dossier | Contenu |
