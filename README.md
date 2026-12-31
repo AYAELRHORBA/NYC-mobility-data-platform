@@ -60,7 +60,11 @@ Prérequis : Windows et Python 3.11.9. Lancer les commandes depuis la racine du 
 13. `.venv\Scripts\dbt build --project-dir dbt --profiles-dir dbt` (table commune, modèle en étoile et tests)
 14. `.venv\Scripts\python -m pytest tests` (mapping et effectifs)
 15. `.venv\Scripts\python src\mobility\questions.py` (six questions, résultats dans docs/E5_resultats.md)
-16. `python src\mobility\qualite.py` | Qualité avant et après (E4) |
+15. `.venv\Scripts\python src\mobility\questions.py` (six questions, résultats dans docs/E5_resultats.md)
+16. `.venv\Scripts\python src\mobility\qualite.py` (qualité avant et après, question E4)
+17. `.venv\Scripts\python src\mobility\impact.py` (impact des problèmes, question B8)
+
+
 ## Organisation
 
 | Dossier | Contenu |
